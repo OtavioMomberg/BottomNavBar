@@ -18,7 +18,7 @@ A customizable Flutter package for creating bottom navigation bars, featuring sc
 Add the package to your Flutter project:
 
 ```bash
-flutter pub add bottom_nav_bar
+flutter pub add bottom_translucid_navbar
 ```
 
 ## 🚀 Getting Started
@@ -26,8 +26,8 @@ flutter pub add bottom_nav_bar
 First, import the package:
 
 ```dart
-import 'package:flutter/material.dart';
-import 'package:bottom_nav_bar/bottom_nav_bar.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:bottom_translucid_navbar/bottom_translucid_navbar.dart';
 ```
 
 ### Creating a Navigation Bar
