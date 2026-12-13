@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:bottom_navbar/src/core/export.dart';
+import 'package:bottom_translucid_navbar/src/core/export.dart';
 
 /// Exports the public models used to configure and customize the navigation bar.
-export 'package:bottom_navbar/src/core/export_models.dart'
+export 'package:bottom_translucid_navbar/src/core/export_models.dart'
   show BottomNavBarConfig, Item, PositionedValues;
 
 /// A scaffold that integrates a customizable bottom navigation bar with
