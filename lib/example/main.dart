@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:bottom_nav_bar/bottom_nav_bar.dart';
-import 'package:bottom_nav_bar/example/screens/s1.dart';
-import 'package:bottom_nav_bar/example/screens/s2.dart';
-import 'package:bottom_nav_bar/example/screens/s3.dart';
-import 'package:bottom_nav_bar/example/screens/s4.dart';
+import 'package:bottom_navbar/bottom_nav_bar.dart';
+import 'package:bottom_navbar/example/screens/s1.dart';
+import 'package:bottom_navbar/example/screens/s2.dart';
+import 'package:bottom_navbar/example/screens/s3.dart';
+import 'package:bottom_navbar/example/screens/s4.dart';
 
 void main() {
   runApp(const NavBar());

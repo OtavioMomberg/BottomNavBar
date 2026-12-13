@@ -1,9 +1,9 @@
-name: bottom_nav_bar
+name: bottom_navbar
 description: "A custom BottomNavigationBar"
 version: 0.0.1
-repository: https://github.com/OtavioMomberg/Swap_Navigation
-homepage: https://github.com/OtavioMomberg/Swap_Navigation
-issue_tracker: https://github.com/OtavioMomberg/Swap_Navigation/issues
+repository: https://github.com/OtavioMomberg/BottomNavBar
+homepage: https://github.com/OtavioMomberg/BottomNavBar
+issue_tracker: https://github.com/OtavioMomberg/BottomNavBar/issues
 
 environment:
   sdk: ^3.14.2

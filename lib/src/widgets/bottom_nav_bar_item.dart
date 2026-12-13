@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:bottom_nav_bar/src/core/navbar_colors.dart';
-import 'package:bottom_nav_bar/src/core/ontap_helper.dart';
-import 'package:bottom_nav_bar/src/models/item.dart';
+import 'package:bottom_navbar/src/core/navbar_colors.dart';
+import 'package:bottom_navbar/src/core/ontap_helper.dart';
+import 'package:bottom_navbar/src/models/item.dart';
 
 class const BottomNavBarItem({
   required final Item item,

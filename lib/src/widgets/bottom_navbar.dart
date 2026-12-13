@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:bottom_nav_bar/src/core/ontap_helper.dart';
-import 'package:bottom_nav_bar/src/models/bottom_nav_bar_config.dart';
-import 'package:bottom_nav_bar/src/models/item.dart';
-import 'package:bottom_nav_bar/src/widgets/bottom_nav_bar_item.dart';
+import 'package:bottom_navbar/src/core/ontap_helper.dart';
+import 'package:bottom_navbar/src/models/bottom_nav_bar_config.dart';
+import 'package:bottom_navbar/src/models/item.dart';
+import 'package:bottom_navbar/src/widgets/bottom_nav_bar_item.dart';
 
 class const BottomNavBar({
   required final BottomNavBarConfig config,
