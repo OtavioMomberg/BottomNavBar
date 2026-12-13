@@ -1,3 +1,3 @@
 ## 0.0.1
 
-- BottomNavigationBar added
+- First version of bottom_nav_bar
