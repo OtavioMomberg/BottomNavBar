@@ -3,28 +3,32 @@ import 'package:bottom_translucid_navbar/src/core/export.dart';
 
 /// Exports the public models used to configure and customize the navigation bar.
 export 'package:bottom_translucid_navbar/src/core/export_models.dart'
-  show BottomNavBarConfig, Item, PositionedValues;
+  show BottomNavBarConfig, Item, PositionedValues, BuiltInGradients;
 
 /// A scaffold that integrates a customizable bottom navigation bar with
 /// multiple screens.
 ///
 /// The widget uses [IndexedStack] to manage screen navigation while
 /// preserving the state of each screen.
-///
-/// The navigation bar can be customized through [config] and positioned
-/// using [values].
-///
-/// The number of [screens] must match the number of [bottomNavBarItens].
-/// Both lists must contain at least one element.
-///
-/// The [selectedIndex] parameter defines the initial screen displayed.
-/// If the provided index is outside the valid range, it is adjusted
-/// automatically.
+/// 
+/// Parameters:
+/// 
+/// [screens] defines the pages displayed by the scaffold.
+/// [bottomNavBarItens] defines the navigation items.
+/// [config] controls the appearance and behavior of the navigation bar.
+/// [values] controls the navigation bar positioning.
+/// [decoration] defines the background decoration of the scaffold.
+/// [appbar] optionally defines the scaffold app bar.
+/// [backgroundColor] defines the scaffold background color when no
+/// [decoration] is provided.
+/// [fit] controls how the stack fits its children.
+/// [selectedIndex] defines the initial selected screen.
 class const NavigationScaffold({
   required final List<Widget> screens,
   required final List<Item> bottomNavBarItens,
   required final BottomNavBarConfig config,
   final PositionedValues? values,
+  final Decoration? decoration,
   final AppBar? appbar,
   final Color? backgroundColor,
   final StackFit? fit,
@@ -44,9 +48,7 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
 
     _selected = widget.selectedIndex ?? 0;
 
-    if (_selected < 0) {
-      _selected = 0;
-    }
+    if (_selected < 0) { _selected = 0; }
 
     if (_selected >= widget.screens.length) {
       _selected = widget.screens.length - 1;
@@ -94,28 +96,32 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
     }
     return Scaffold(
       appBar: widget.appbar,
-      backgroundColor: widget.backgroundColor,
-      body: SafeArea(
-        child: Stack(
-          fit: widget.fit ?? .loose,
-          children: [
-            IndexedStack(
-              index: _selected,
-              children: widget.screens,
-            ),
-            Positioned(
-              top: widget.values?.top,
-              right: widget.values?.right,
-              left: widget.values?.left,
-              bottom: widget.values?.bottom,
-              child: BottomNavBarStructure(
-                selectedIndex: _selected,
-                config: widget.config,
-                itens: widget.bottomNavBarItens,
-                onTap: _selectScreen,
+      backgroundColor: widget.decoration == null 
+        ? widget.backgroundColor : null,
+      body: DecoratedBox(
+        decoration: widget.decoration ?? BoxDecoration(color: widget.backgroundColor),
+        child: SafeArea(
+          child: Stack(
+            fit: widget.fit ?? .loose,
+            children: [
+              IndexedStack(
+                index: _selected,
+                children: widget.screens,
               ),
-            ),
-          ],
+              Positioned(
+                top: widget.values?.top,
+                right: widget.values?.right,
+                left: widget.values?.left,
+                bottom: widget.values?.bottom,
+                child: BottomNavBarStructure(
+                  selectedIndex: _selected,
+                  config: widget.config,
+                  itens: widget.bottomNavBarItens,
+                  onTap: _selectScreen,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -132,7 +138,7 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
     final checkLength = widget.screens.length == widget.bottomNavBarItens.length;
 
     if (checkLength && _selected >= widget.screens.length) {
-      _selected = widget.screens.length - 1;
+      _selected = widget.screens.isEmpty ? 0 : widget.screens.length - 1;
     }
     return !checkEmpty && checkLength;
   }

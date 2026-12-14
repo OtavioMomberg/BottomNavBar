@@ -3,8 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:bottom_translucid_navbar/bottom_translucid_navbar.dart';
 import 'screens/s1.dart';
 import 'screens/s2.dart';
-import 'screens/s3.dart';
-import 'screens/s4.dart';
 
 void main() {
   runApp(const NavBar());
@@ -30,17 +28,10 @@ class const NavBar({super.key}) extends StatelessWidget {
           ),
         ),
         backgroundColor: Colors.blue,
-        screens: const [
-          S1(),
-          S2(),
-          S3(),
-          S4(),
-        ], 
+        screens: const [S1(), S2()], 
         bottomNavBarItens: [
           Item(text: "Home", icon: Icons.home),
-          Item(text: "Contact", icon: Icons.contact_page),
-          Item(text: "Alarm", icon: Icons.access_alarm_outlined),
-          Item(text: "Landscape", icon: Icons.landscape),
+          Item(text: "Settings", icon: Icons.settings),
         ],
         values: PositionedValues(
           right: 10,

@@ -1,3 +1,8 @@
+## 0.0.3
+
+- Decoration parameter added to [NavigationScaffold]
+- Built-In Gradient options added
+
 ## 0.0.2
 
 - Docs improved

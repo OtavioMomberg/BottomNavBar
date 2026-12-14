@@ -10,7 +10,7 @@ class S2 extends StatelessWidget {
         Expanded(
           child: ListView.builder(
             padding: const .only(bottom: 80),
-            itemCount: 500,
+            itemCount: 100,
             itemBuilder: (context, index) {
               return ListTile(
                 title: Text("ITEM 2: $index"),
