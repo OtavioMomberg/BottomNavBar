@@ -1,3 +1,7 @@
+## 0.0.4
+
+- selectedBackgroundColor parameter added
+
 ## 0.0.3
 
 - Decoration parameter added to [NavigationScaffold]
