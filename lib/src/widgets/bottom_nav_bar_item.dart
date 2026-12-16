@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:bottom_translucid_navbar/src/core/navbar_colors.dart';
 import 'package:bottom_translucid_navbar/src/core/ontap_helper.dart';
 import 'package:bottom_translucid_navbar/src/models/item.dart';
 
@@ -9,6 +8,7 @@ class const BottomNavBarItem({
   required final int index,
   required final Color backgroundColor,
   required final Color selectedItemColor,
+  required final Color selectedBackgroundColor,
   required final Color foregroundColor,
   required final BorderRadius itemBorderRadius,
   required final OnTap onTap,
@@ -26,7 +26,7 @@ class const BottomNavBarItem({
         decoration: BoxDecoration(
           borderRadius: itemBorderRadius,
           border: .all(color: backgroundColor),
-          color: isSelected ? NavBarColors.translucidSelectedItemColor : null,
+          color: isSelected ? selectedBackgroundColor : null,
         ),
         child: Column(
           mainAxisAlignment: .center,

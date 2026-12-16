@@ -52,6 +52,10 @@ final class const BottomNavBarConfig({
   /// Defaults to [Colors.blue].
   final Color selectedItemColor = Colors.blue,
 
+  // Defines the backgroundcolor of the selected navigation item.
+  /// Defaults to [Colors.blue].
+  final Color selectedBackgroundColor = Colors.white,
+
   /// Defines the color of unselected navigation items.
   /// Defaults to [Colors.black].
   final Color foregroundColor = Colors.black,
@@ -72,6 +76,9 @@ final class const BottomNavBarConfig({
     /// The border color used by the internal configuration.
     required Color borderColor,
 
+    /// The backgroundcolor used by the internal configuration.
+    required Color selectedBackgroundColor,
+
     /// Determines whether the navigation bar uses floating elevation.
     bool isFloating = false,
   }) {
@@ -85,6 +92,7 @@ final class const BottomNavBarConfig({
       borderColor: borderColor,
       backgroundColor: backgroundColor,
       selectedItemColor: config.selectedItemColor,
+      selectedBackgroundColor: selectedBackgroundColor,
       foregroundColor: config.foregroundColor,
       filter: config.filter,
     );

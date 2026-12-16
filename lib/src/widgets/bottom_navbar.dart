@@ -33,6 +33,7 @@ class const BottomNavBar({
               onTap: onTap,
               backgroundColor: config.backgroundColor,
               selectedItemColor: config.selectedItemColor,
+              selectedBackgroundColor: config.selectedBackgroundColor,
               foregroundColor: config.foregroundColor,
               itemBorderRadius: config.itemBorderRadius,
             );
