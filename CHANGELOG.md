@@ -1,6 +1,11 @@
 ## 0.0.4
 
-- selectedBackgroundColor parameter added
+- customizable translucid options added,
+- item text now is optional,
+- Selected item background color can be customized,
+- Selected item border color can be customized,
+- Icons scale can be changed now,
+- Docs improved,
 
 ## 0.0.3
 

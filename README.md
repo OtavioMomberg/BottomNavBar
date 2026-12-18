@@ -90,11 +90,24 @@ class MyApp extends StatelessWidget {
 | `isFloating` | `bool` | `false` | Enables elevation for the navigation bar. |
 | `borderRadius` | `BorderRadius` | `BorderRadius.zero` | Navigation bar border radius. |
 | `itemBorderRadius` | `BorderRadius` | `BorderRadius.zero` | Navigation item border radius. |
-| `borderColor` | `Color` | `Colors.white` | Navigation bar border color. |
 | `backgroundColor` | `Color` | `Colors.white` | Navigation bar background color. |
-| `selectedItemColor` | `Color` | `Colors.blue` | Selected item color. |
+| `borderColor` | `Color` | `Colors.white` | Navigation bar border color. |
 | `foregroundColor` | `Color` | `Colors.black` | Unselected item color. |
-| `filter` | `ImageFilter?` | `null` | Filter used by the translucent effect. |
+| `SelectedbackgroundColor` | `Color` | `Colors.white` | Selected item background color. |
+| `SelectedborderColor` | `Color` | `Colors.white` | Selected item border color. |
+| `selectedItemColor` | `Color` | `Colors.blue` | Selected item color. |
+| `iconScale` | `double?` | `null` | Value used to set the icon scale. |
+| `selectedIconScale` | `double?` | `null` | Value used to set the selected icon scale. |
+
+`TranslucidConfig` allows you to customize the appearance of the navigation bar when the translucent effect is enabled.
+
+| Property | Type | Default | Description |
+|---|---|---|---|
+| `backgroundColor` | `Color` | Required | Background color of the navigation bar. |
+| `borderColor` | `Color` | Required | Border color of the navigation bar. |
+| `selectedBackgroundColor` | `Color` | Required | Background color of the selected item. |
+| `selectedBorderColor` | `Color` | Required | Border color of the selected item. |
+| `filter` | `ImageFilter?` | `null` | Image filter applied to create the translucent effect. |
 
 ### Swipe Navigation
 
@@ -125,22 +138,21 @@ config: BottomNavBarConfig(
 ),
 ```
 
-You can also customize the blur filter:
+You can also customize it manually:
 
 ```dart
 import 'dart:ui';
 
-config: BottomNavBarConfig(
-  height: 70,
-  isTranslucid: true,
-  filter: ImageFilter.blur(
-    sigmaX: 5,
-    sigmaY: 5,
-  ),
-),
+TranslucidConfig(
+  backgroundColor: Colors.white.withValues(alpha: .05),
+  borderColor: Colors.white.withValues(alpha: .3),
+  selectedBackgroundColor: Colors.white.withValues(alpha: .1),
+  selectedBorderColor: Colors.transparent,
+  filter: .blur(sigmaX: 5, sigmaY: 5),
+)
 ```
 
-If no filter is provided, the package uses a default blur effect.
+If no [TranslucidConfig] is provided, the package uses a default translucid config effect.
 
 ### Floating Navigation Bar
 
@@ -203,11 +215,13 @@ Indexes start at zero, so `1` selects the second item.
 | `screens` | `List<Widget>` | List of application screens. |
 | `bottomNavBarItens` | `List<Item>` | Navigation items corresponding to the screens. |
 | `config` | `BottomNavBarConfig` | Navigation bar configuration. |
+| `translucidConfig` | `TranslucidConfig?` | Translucid configuration. |
 | `values` | `PositionedValues?` | Custom positioning values. |
+| `selectedIndex` | `int?` | Initially selected screen index. |
 | `appbar` | `AppBar?` | Application AppBar. |
 | `backgroundColor` | `Color?` | Scaffold background color. |
+| `decoration` | `Decoration?` | Decoration options. |
 | `fit` | `StackFit?` | Stack sizing behavior. |
-| `selectedIndex` | `int?` | Initially selected screen index. |
 
 ## ⚠️ Important Notes
 

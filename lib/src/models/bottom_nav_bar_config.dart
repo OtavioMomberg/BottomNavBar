@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'dart:ui';
 
 /// Configuration class used to customize the appearance and behavior
 /// of the bottom navigation bar.
@@ -40,29 +39,35 @@ final class const BottomNavBarConfig({
   /// Defaults to [BorderRadius.zero].
   final BorderRadius itemBorderRadius = .zero,
 
-  /// Defines the border color of the navigation bar.
-  /// Defaults to [Colors.white].
-  final Color borderColor = Colors.white,
-
   /// Defines the background color of the navigation bar.
   /// Defaults to [Colors.white].
   final Color backgroundColor = Colors.white,
 
-  /// Defines the color of the selected navigation item.
-  /// Defaults to [Colors.blue].
-  final Color selectedItemColor = Colors.blue,
-
-  // Defines the backgroundcolor of the selected navigation item.
-  /// Defaults to [Colors.blue].
-  final Color selectedBackgroundColor = Colors.white,
+  /// Defines the border color of the navigation bar.
+  /// Defaults to [Colors.white].
+  final Color borderColor = Colors.white,
 
   /// Defines the color of unselected navigation items.
   /// Defaults to [Colors.black].
   final Color foregroundColor = Colors.black,
 
-  /// Defines the image filter applied to the translucent effect.
-  /// If `null`, a default blur filter is used.
-  final ImageFilter? filter,
+  // Defines the backgroundcolor of the selected navigation item.
+  /// Defaults to [Colors.white].
+  final Color selectedBackgroundColor = Colors.white,
+
+  // Defines the border color of the selected navigation item.
+  /// Defaults to [Colors.white].
+  final Color selectedBorderColor = Colors.white,
+
+  /// Defines the color of the selected navigation item.
+  /// Defaults to [Colors.blue].
+  final Color selectedItemColor = Colors.blue,
+
+  /// The icon scale in the bottom navbar.
+  final double? iconScale,
+
+  /// The icon scale when the item is selected.
+  final double? selectedIconScale,
 }) {
   /// Creates an internal configuration based on an existing configuration.
   /// Allows overriding background and border colors while preserving
@@ -79,6 +84,9 @@ final class const BottomNavBarConfig({
     /// The backgroundcolor used by the internal configuration.
     required Color selectedBackgroundColor,
 
+    // Defines the border color of the selected navigation item.
+    required Color selectedBorderColor,
+
     /// Determines whether the navigation bar uses floating elevation.
     bool isFloating = false,
   }) {
@@ -89,12 +97,14 @@ final class const BottomNavBarConfig({
       isFloating: isFloating,
       borderRadius: config.borderRadius,
       itemBorderRadius: config.itemBorderRadius,
-      borderColor: borderColor,
       backgroundColor: backgroundColor,
-      selectedItemColor: config.selectedItemColor,
-      selectedBackgroundColor: selectedBackgroundColor,
+      borderColor: borderColor,
       foregroundColor: config.foregroundColor,
-      filter: config.filter,
+      selectedBackgroundColor: selectedBackgroundColor,
+      selectedBorderColor: selectedBorderColor,
+      selectedItemColor: config.selectedItemColor,
+      iconScale: config.iconScale,
+      selectedIconScale: config.selectedIconScale,
     );
   }
 }

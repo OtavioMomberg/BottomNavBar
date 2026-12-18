@@ -4,14 +4,17 @@ import 'package:bottom_translucid_navbar/src/models/item.dart';
 
 class const BottomNavBarItem({
   required final Item item,
-  required final bool isSelected,
   required final int index,
-  required final Color backgroundColor,
-  required final Color selectedItemColor,
-  required final Color selectedBackgroundColor,
-  required final Color foregroundColor,
+  required final bool isSelected,
   required final BorderRadius itemBorderRadius,
+  required final Color backgroundColor,
+  required final Color foregroundColor,
+  required final Color selectedBackgroundColor,
+  required final Color selectedBorderColor,
+  required final Color selectedItemColor,
   required final OnTap onTap,
+  final double? iconScale,
+  final double? selectedIconScale,
   super.key,
 }) extends StatelessWidget {
   @override
@@ -22,10 +25,12 @@ class const BottomNavBarItem({
       child: AnimatedContainer(
         curve: Curves.easeInOut,
         duration: const Duration(milliseconds: 300),
-        padding: const .all(5),
+        padding: item.text != null ? const .all(5) : const .all(10),
         decoration: BoxDecoration(
           borderRadius: itemBorderRadius,
-          border: .all(color: backgroundColor),
+          border: .all(
+            color: isSelected ? selectedBorderColor : Colors.transparent,
+          ),
           color: isSelected ? selectedBackgroundColor : null,
         ),
         child: Column(
@@ -33,7 +38,13 @@ class const BottomNavBarItem({
           mainAxisSize: .min,
           children: [
             AnimatedScale(
-              scale: isSelected ? 1 : .7,
+              scale: item.text != null
+                  ? isSelected
+                        ? selectedIconScale ?? 1
+                        : iconScale ?? .7
+                  : isSelected
+                  ? selectedIconScale ?? 1.6
+                  : iconScale ?? 1.3,
               curve: Curves.easeInOut,
               duration: const Duration(milliseconds: 300),
               child: Icon(
@@ -41,12 +52,14 @@ class const BottomNavBarItem({
                 color: isSelected ? selectedItemColor : foregroundColor,
               ),
             ),
-            Text(
-              item.text,
-              style: TextStyle(
-                color: isSelected ? selectedItemColor : foregroundColor,
+            if (item.text != null) ...[
+              Text(
+                item.text!,
+                style: TextStyle(
+                  color: isSelected ? selectedItemColor : foregroundColor,
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),

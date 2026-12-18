@@ -28,14 +28,17 @@ class const BottomNavBar({
           children: List.generate(itens.length, (index) {
             return BottomNavBarItem(
               item: itens[index],
-              isSelected: selectedIndex == index,
               index: index,
-              onTap: onTap,
-              backgroundColor: config.backgroundColor,
-              selectedItemColor: config.selectedItemColor,
-              selectedBackgroundColor: config.selectedBackgroundColor,
-              foregroundColor: config.foregroundColor,
+              isSelected: selectedIndex == index,
               itemBorderRadius: config.itemBorderRadius,
+              backgroundColor: config.backgroundColor,
+              foregroundColor: config.foregroundColor,
+              selectedBackgroundColor: config.selectedBackgroundColor,
+              selectedBorderColor: config.selectedBorderColor,
+              selectedItemColor: config.selectedItemColor,
+              onTap: onTap,
+              iconScale: config.iconScale,
+              selectedIconScale: config.selectedIconScale,
             );
           }),
         ),

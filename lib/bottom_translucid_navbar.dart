@@ -3,7 +3,12 @@ import 'package:bottom_translucid_navbar/src/core/export.dart';
 
 /// Exports the public models used to configure and customize the navigation bar.
 export 'package:bottom_translucid_navbar/src/core/export_models.dart'
-  show BottomNavBarConfig, Item, PositionedValues, BuiltInGradients;
+  show 
+    BottomNavBarConfig,
+    BuiltInGradients, 
+    Item, 
+    PositionedValues, 
+    TranslucidConfig;
 
 /// A scaffold that integrates a customizable bottom navigation bar with
 /// multiple screens.
@@ -16,23 +21,25 @@ export 'package:bottom_translucid_navbar/src/core/export_models.dart'
 /// [screens] defines the pages displayed by the scaffold.
 /// [bottomNavBarItens] defines the navigation items.
 /// [config] controls the appearance and behavior of the navigation bar.
+/// [translucidConfig] controls the translucid effect manually.
 /// [values] controls the navigation bar positioning.
-/// [decoration] defines the background decoration of the scaffold.
-/// [appbar] optionally defines the scaffold app bar.
-/// [backgroundColor] defines the scaffold background color when no
-/// [decoration] is provided.
-/// [fit] controls how the stack fits its children.
 /// [selectedIndex] defines the initial selected screen.
+/// [appbar] optionally defines the scaffold app bar.
+/// [backgroundColor] defines the scaffold background 
+/// if your appBar has a rounded shape, [backgroundColor] must be assigned
+/// [decoration] defines the background decoration of the scaffold.
+/// [fit] controls how the stack fits its children.
 class const NavigationScaffold({
   required final List<Widget> screens,
   required final List<Item> bottomNavBarItens,
   required final BottomNavBarConfig config,
+  final TranslucidConfig? translucidConfig,
   final PositionedValues? values,
-  final Decoration? decoration,
+  final int? selectedIndex,
   final AppBar? appbar,
   final Color? backgroundColor,
+  final Decoration? decoration,
   final StackFit? fit,
-  final int? selectedIndex,
   super.key,
 }) extends StatefulWidget {
   @override
@@ -58,48 +65,16 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
   @override
   Widget build(BuildContext context) {
     if (!_checkListsLength()) {
-      return Scaffold(
-        backgroundColor: Colors.red,
-        body: Column(
-          mainAxisAlignment: .center,
-          children: [
-            Padding(
-              padding: .symmetric(horizontal: 10),
-              child: Text(
-                "[ERROR]: Lists provided must be the same length "
-                "and can't be empty.\n",
-                style: TextStyle(
-                  color: Colors.yellow,
-                  fontSize: 20,
-                  fontWeight: .bold,
-                ),
-              ),
-            ),
-            Padding(
-              padding: .symmetric(horizontal: 10),
-              child: Align(
-                alignment: .centerLeft,
-                child: Text(
-                  "[Screens List Length]: ${widget.screens.length}\n"
-                  "[Itens List Length]: ${widget.bottomNavBarItens.length}",
-                  style: TextStyle(
-                    color: Colors.yellow,
-                    fontSize: 18,
-                    fontWeight: .bold,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+      return ErrorScaffold(
+        screenLength: widget.screens.length, 
+        itemLength: widget.bottomNavBarItens.length
       );
     }
     return Scaffold(
       appBar: widget.appbar,
-      backgroundColor: widget.decoration == null 
-        ? widget.backgroundColor : null,
+      backgroundColor: widget.backgroundColor,
       body: DecoratedBox(
-        decoration: widget.decoration ?? BoxDecoration(color: widget.backgroundColor),
+        decoration: widget.decoration ?? const BoxDecoration(),
         child: SafeArea(
           child: Stack(
             fit: widget.fit ?? .loose,
@@ -114,10 +89,11 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
                 left: widget.values?.left,
                 bottom: widget.values?.bottom,
                 child: BottomNavBarStructure(
-                  selectedIndex: _selected,
                   config: widget.config,
+                  selectedIndex: _selected,
                   itens: widget.bottomNavBarItens,
                   onTap: _selectScreen,
+                  translucidConfig: widget.translucidConfig,
                 ),
               ),
             ],
@@ -143,7 +119,7 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
     return !checkEmpty && checkLength;
   }
 
-  /// Updates the currently selected screen.
+  /// Updates the selected screen.
   /// [index] The index of the screen to display.
   void _selectScreen({required int index}) {
     if (_selected == index) { return; }
@@ -151,18 +127,18 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
   }
 }
 
-/// Internal widget responsible for handling the bottom navigation bar
+/// Widget responsible for handling the bottom navigation bar
 /// structure and its interactions.
 ///
 /// Wraps [TranslucidGate] with a [GestureDetector] to optionally support
 /// horizontal swipe navigation when [BottomNavBarConfig.isSlidable]
 /// is enabled.
 class const BottomNavBarStructure({
-  required final int selectedIndex,
   required final BottomNavBarConfig config,
+  required final int selectedIndex,
   required final List<Item> itens,
   required final OnTap onTap,
-
+  final TranslucidConfig? translucidConfig,
   super.key,
 }) extends StatelessWidget {
   @override
@@ -170,6 +146,7 @@ class const BottomNavBarStructure({
     return GestureDetector(
       onHorizontalDragEnd: (details) => _slide(details: details),
       child: TranslucidGate(
+        translucidConfig: translucidConfig,
         config: config,
         selectedIndex: selectedIndex,
         itens: itens,
