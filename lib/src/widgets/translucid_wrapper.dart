@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import 'dart:ui';
 
 class const TranslucidWrapper({
@@ -11,10 +12,7 @@ class const TranslucidWrapper({
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: borderRadius,
-      child: BackdropFilter(
-        filter: filter,
-        child: child,
-      ),
+      child: BackdropFilter(filter: filter, child: child),
     );
   }
 }

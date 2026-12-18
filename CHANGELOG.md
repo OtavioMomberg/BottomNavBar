@@ -1,3 +1,7 @@
+## 0.0.5
+
+- isSlidable removed momentarily
+
 ## 0.0.4
 
 - customizable translucid options added,

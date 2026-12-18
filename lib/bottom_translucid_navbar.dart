@@ -3,21 +3,21 @@ import 'package:bottom_translucid_navbar/src/core/export.dart';
 
 /// Exports the public models used to configure and customize the navigation bar.
 export 'package:bottom_translucid_navbar/src/core/export_models.dart'
-  show 
-    BottomNavBarConfig,
-    BuiltInGradients, 
-    Item, 
-    PositionedValues, 
-    TranslucidConfig;
+    show
+        BottomNavBarConfig,
+        BuiltInGradients,
+        Item,
+        PositionedValues,
+        TranslucidConfig;
 
 /// A scaffold that integrates a customizable bottom navigation bar with
 /// multiple screens.
 ///
 /// The widget uses [IndexedStack] to manage screen navigation while
 /// preserving the state of each screen.
-/// 
+///
 /// Parameters:
-/// 
+///
 /// [screens] defines the pages displayed by the scaffold.
 /// [bottomNavBarItens] defines the navigation items.
 /// [config] controls the appearance and behavior of the navigation bar.
@@ -25,8 +25,8 @@ export 'package:bottom_translucid_navbar/src/core/export_models.dart'
 /// [values] controls the navigation bar positioning.
 /// [selectedIndex] defines the initial selected screen.
 /// [appbar] optionally defines the scaffold app bar.
-/// [backgroundColor] defines the scaffold background 
-/// if your appBar has a rounded shape, [backgroundColor] must be assigned
+/// [backgroundColor] defines the scaffold background
+/// if your appBar has a rounded shape, [backgroundColor] must be assigned.
 /// [decoration] defines the background decoration of the scaffold.
 /// [fit] controls how the stack fits its children.
 class const NavigationScaffold({
@@ -55,7 +55,9 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
 
     _selected = widget.selectedIndex ?? 0;
 
-    if (_selected < 0) { _selected = 0; }
+    if (_selected < 0) {
+      _selected = 0;
+    }
 
     if (_selected >= widget.screens.length) {
       _selected = widget.screens.length - 1;
@@ -66,8 +68,8 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
   Widget build(BuildContext context) {
     if (!_checkListsLength()) {
       return ErrorScaffold(
-        screenLength: widget.screens.length, 
-        itemLength: widget.bottomNavBarItens.length
+        screenLength: widget.screens.length,
+        itemLength: widget.bottomNavBarItens.length,
       );
     }
     return Scaffold(
@@ -79,10 +81,7 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
           child: Stack(
             fit: widget.fit ?? .loose,
             children: [
-              IndexedStack(
-                index: _selected,
-                children: widget.screens,
-              ),
+              IndexedStack(index: _selected, children: widget.screens),
               Positioned(
                 top: widget.values?.top,
                 right: widget.values?.right,
@@ -110,8 +109,10 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
   /// Also adjusts the selected index if it exceeds the available
   /// screen indices.
   bool _checkListsLength() {
-    final checkEmpty = widget.screens.isEmpty && widget.bottomNavBarItens.isEmpty;
-    final checkLength = widget.screens.length == widget.bottomNavBarItens.length;
+    final checkEmpty =
+        widget.screens.isEmpty && widget.bottomNavBarItens.isEmpty;
+    final checkLength =
+        widget.screens.length == widget.bottomNavBarItens.length;
 
     if (checkLength && _selected >= widget.screens.length) {
       _selected = widget.screens.isEmpty ? 0 : widget.screens.length - 1;
@@ -122,7 +123,9 @@ class _NavigationScaffoldState extends State<NavigationScaffold> {
   /// Updates the selected screen.
   /// [index] The index of the screen to display.
   void _selectScreen({required int index}) {
-    if (_selected == index) { return; }
+    if (_selected == index) {
+      return;
+    }
     setState(() => _selected = index);
   }
 }
@@ -143,35 +146,12 @@ class const BottomNavBarStructure({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onHorizontalDragEnd: (details) => _slide(details: details),
-      child: TranslucidGate(
-        translucidConfig: translucidConfig,
-        config: config,
-        selectedIndex: selectedIndex,
-        itens: itens,
-        onTap: onTap,
-      ),
+    return TranslucidGate(
+      translucidConfig: translucidConfig,
+      config: config,
+      selectedIndex: selectedIndex,
+      itens: itens,
+      onTap: onTap,
     );
-  }
-
-  /// Handles horizontal swipe gestures.
-  /// If [BottomNavBarConfig.isSlidable] is disabled, no action is performed.
-  ///
-  /// A rightward swipe selects the next item, while a leftward swipe
-  /// selects the previous item.
-  void _slide({required DragEndDetails details}) {
-    if (!config.isSlidable) { return; }
-
-    final velocity = details.primaryVelocity;
-    if (velocity == null) { return; }
-
-    if (velocity > 0) {
-      if (selectedIndex + 1 == itens.length) { return; }
-      return onTap(index: selectedIndex + 1);
-    }
-    if (selectedIndex - 1 >= 0) {
-      return onTap(index: selectedIndex - 1);
-    }
   }
 }

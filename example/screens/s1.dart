@@ -12,12 +12,10 @@ class S1 extends StatelessWidget {
             padding: const .only(bottom: 80),
             itemCount: 100,
             itemBuilder: (context, index) {
-              return ListTile(
-                title: Text("ITEM 1: $index"),
-              );
-            }
+              return ListTile(title: Text("ITEM 1: $index"));
+            },
           ),
-        )
+        ),
       ],
     );
   }

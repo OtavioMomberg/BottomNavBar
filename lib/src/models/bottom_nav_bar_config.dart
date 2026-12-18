@@ -19,10 +19,6 @@ final class const BottomNavBarConfig({
   /// The height of the navigation bar.
   required final double height,
 
-  /// Enables horizontal swipe navigation between screens.
-  /// Defaults to `false`.
-  final bool isSlidable = false,
-
   /// Enables the translucent background effect.
   /// Defaults to `false`.
   final bool isTranslucid = false,
@@ -92,7 +88,6 @@ final class const BottomNavBarConfig({
   }) {
     return BottomNavBarConfig(
       height: config.height,
-      isSlidable: config.isSlidable,
       isTranslucid: config.isTranslucid,
       isFloating: isFloating,
       borderRadius: config.borderRadius,

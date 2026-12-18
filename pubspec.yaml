@@ -1,6 +1,6 @@
 name: bottom_translucid_navbar
 description: "A custom BottomNavigationBar with translucid, slide and floating options"
-version: 0.0.4
+version: 0.0.5
 repository: https://github.com/OtavioMomberg/BottomNavBar
 homepage: https://github.com/OtavioMomberg/BottomNavBar
 issue_tracker: https://github.com/OtavioMomberg/BottomNavBar/issues

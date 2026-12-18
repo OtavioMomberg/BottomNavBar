@@ -1,12 +1,11 @@
 # Bottom Nav Bar
 
-A customizable Flutter package for creating bottom navigation bars, featuring screen navigation, horizontal swipe gestures, translucent effects, and flexible positioning.
+A customizable Flutter package for creating bottom navigation bars, featuring screen navigation, translucent effects, and flexible positioning.
 
 ## ✨ Features
 
 - Navigate between multiple screens using `IndexedStack`.
 - Customizable navigation bar items.
-- Horizontal swipe gesture navigation.
 - Translucent effect using `BackdropFilter` and `ImageFilter`.
 - Floating navigation bar with elevation support.
 - Customizable colors, borders, dimensions, and border radius.
@@ -85,7 +84,6 @@ class MyApp extends StatelessWidget {
 | Property | Type | Default | Description |
 |---|---|---|---|
 | `height` | `double` | Required | Navigation bar height. |
-| `isSlidable` | `bool` | `false` | Enables horizontal swipe navigation. |
 | `isTranslucid` | `bool` | `false` | Enables the translucent effect. |
 | `isFloating` | `bool` | `false` | Enables elevation for the navigation bar. |
 | `borderRadius` | `BorderRadius` | `BorderRadius.zero` | Navigation bar border radius. |
@@ -108,23 +106,6 @@ class MyApp extends StatelessWidget {
 | `selectedBackgroundColor` | `Color` | Required | Background color of the selected item. |
 | `selectedBorderColor` | `Color` | Required | Border color of the selected item. |
 | `filter` | `ImageFilter?` | `null` | Image filter applied to create the translucent effect. |
-
-### Swipe Navigation
-
-To allow users to switch between screens by swiping horizontally over the navigation bar, enable `isSlidable`:
-
-```dart
-config: BottomNavBarConfig(
-  height: 70,
-  isSlidable: true,
-),
-```
-
-When enabled:
-- Swipe right to left select the previous item.
-- Swipe left to right select the next item.
-
-Navigation respects the available screen boundaries.
 
 ### Translucent Effect
 

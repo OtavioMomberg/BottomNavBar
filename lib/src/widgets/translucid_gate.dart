@@ -24,14 +24,18 @@ class const TranslucidGate({
         child: BottomNavBar(
           config: .internal(
             config: config,
-            backgroundColor: translucidConfig?.backgroundColor 
-              ?? NavBarColors.translucidBackgroundColor,
-            borderColor: translucidConfig?.borderColor 
-              ?? NavBarColors.translucidBorderColor,
-            selectedBackgroundColor: translucidConfig?.selectedBackgroundColor 
-              ?? NavBarColors.translucidSelectedItemColor,
-            selectedBorderColor: translucidConfig?.selectedBorderColor 
-              ?? NavBarColors.translucidSelectedItemColor,
+            backgroundColor:
+                translucidConfig?.backgroundColor ??
+                NavBarColors.translucidBackgroundColor,
+            borderColor:
+                translucidConfig?.borderColor ??
+                NavBarColors.translucidBorderColor,
+            selectedBackgroundColor:
+                translucidConfig?.selectedBackgroundColor ??
+                NavBarColors.translucidSelectedItemColor,
+            selectedBorderColor:
+                translucidConfig?.selectedBorderColor ??
+                NavBarColors.translucidSelectedItemColor,
           ),
           selectedIndex: selectedIndex,
           itens: itens,
